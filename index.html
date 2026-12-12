@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="description" content="Offline-first factory manager for small garment units: workers, attendance, piece-rate production, payments, expenses, cashbook and receipts.">
+  <title>Factory Manager Pro</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Factory Pro">
+  <link rel="stylesheet" href="./styles.css">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    try { var th = localStorage.getItem('fmp.theme'); if (th) document.documentElement.dataset.theme = th; } catch (e) {}
+  </script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip_to_content">Skip to content</a>
+
+  <section id="auth" class="auth" hidden></section>
+
+  <div id="app" hidden>
+    <header class="topbar">
+      <button id="sidebarToggle" class="icon-btn desk-only" type="button" aria-label="Toggle menu" data-i18n-aria="toggle_menu">☰</button>
+      <a class="brand" href="#/overview" aria-label="Factory Manager Pro"><img src="./icon-192.png" alt="" width="28" height="28"><span data-i18n="app_name">Factory Manager Pro</span></a>
+      <div class="top-actions">
+        <button id="syncBadge" class="sync-badge" type="button" aria-live="polite">…</button>
+        <button id="syncBtn" class="icon-btn" type="button" aria-label="Sync now" data-i18n-aria="sync_now" title="Sync now">⟳</button>
+        <button id="langBtn" class="btn btn-sm" type="button" aria-label="Language">हिन्दी</button>
+        <button id="themeBtn" class="icon-btn" type="button" aria-label="Light or dark mode" data-i18n-aria="toggle_theme"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+        <span id="acctLabel" class="who desk-only"></span>
+        <button id="logoutBtn" class="icon-btn" type="button" aria-label="Log out" data-i18n-aria="logout" title="Log out">⏻</button>
+      </div>
+    </header>
+    <nav id="sideNav" class="sidenav" aria-label="Main"></nav>
+    <div id="drawerShade" class="drawer-shade"></div>
+    <main id="main" tabindex="-1"><div id="view"></div></main>
+    <nav id="bottomNav" class="bottomnav" aria-label="Quick"></nav>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <noscript><p style="padding:2rem">Factory Manager Pro needs JavaScript enabled.</p></noscript>
+</body>
+</html>

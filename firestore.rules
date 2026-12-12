@@ -1,0 +1,36 @@
+rules_version = '2';
+
+// Factory Manager Pro: every factory owner's data lives under users/{uid}/... and only that
+// signed-in user can read or write it. Everything else is denied.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    // Allowed top-level collections under a user (anything else is refused).
+    function knownCollection(col) {
+      return col in ['workers', 'attendance', 'production', 'payments', 'expenses_factory',
+                     'expenses_personal', 'cashbook', 'audit_logs', 'settings'];
+    }
+
+    // Writes must keep the record's own id and carry the sync fields used for conflict checks.
+    function validWrite(docId) {
+      return request.resource.data.id == docId
+        && request.resource.data.rev is int
+        && request.resource.data.updatedAtMs is int;
+    }
+
+    match /users/{userId}/{col}/{docId} {
+      allow read: if isOwner(userId) && knownCollection(col);
+      allow create, update: if isOwner(userId) && knownCollection(col) && validWrite(docId);
+      // Records are never hard-deleted by the app (reversals and voids are updates).
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
